@@ -1,4 +1,4 @@
-## The PABLO boxes
+# The PABLO boxes
 
 ### Connecting to the PABLO boxes from an Ubuntu computer  
 
@@ -73,4 +73,4 @@ And again, restart the networking service using:
 
     sudo service networking restart
 
-## The Kingfisher vehicles
+# The Kingfisher vehicles
