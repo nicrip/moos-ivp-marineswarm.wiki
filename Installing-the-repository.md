@@ -108,4 +108,4 @@ Then build using:
     cd moos-ivp-marineswarm
     ./build.sh
 
-Finally, add the bin directory to you PATH environment variable.
+Finally, add the bin directory to your PATH environment variable.
