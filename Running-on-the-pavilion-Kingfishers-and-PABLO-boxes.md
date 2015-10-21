@@ -36,7 +36,7 @@ A direct and stable Ethernet connection to the PABLO box should now be establish
 
 ### Setting up internet sharing to the PABLO boxes  
 
-With help from:  https://www.raspberrypi.org/forums/viewtopic.php?t=6997&p=87671  
+With help from:  <https://www.raspberrypi.org/forums/viewtopic.php?t=6997&p=87671>
 
 Now that an Ethernet connection has been established, we would like to download our git repository onto the PABLO box. To setup Ethernet sharing, firstly make sure that your computer is connected to the internet via WiFi. Then enter the following commands in a terminal on your computer:
 
