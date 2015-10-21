@@ -75,7 +75,7 @@ And again, restart the networking service using:
 
 ### Copying a PABLO SD card
 
-If you have a PABLO SD card that has everything set up as you would like, you can copy an image of it to your computer. Be careful with these instructions! Using the dd tool will write over whatever file system you point to, so proceed with caution!!! 
+If you have a PABLO SD card that has everything set up as you would like, you can copy an image of it to your computer. Be careful with these instructions! Using the dd tool will write over whatever file system you point to, so proceed with caution!!! Also, note that the image will be the entire size of the SD card (e.g. 16/32GB).
 
 Use the following - you should install pipeviewer, pv, and check where the disk is mounted:
 
@@ -97,7 +97,7 @@ You can then put this image onto a new SD card. Insert the new SD card, and agai
     sudo fdisk -l
     sudo umount /dev/mmcblk0
 
-Make sure that the lock is off on your SD card reader! Now write the image (note that writing to a new SD card is approximately 10 times slower):
+Make sure that the lock is off on your SD card reader! Now write the image (note that writing to a new SD card is approximately 10 times slower, for a 16GB image, it may take up to 60 minutes):
 
     sudo dd bs=4M if=PABLO13.img | pv | dd of=/dev/mmcblk0
 
