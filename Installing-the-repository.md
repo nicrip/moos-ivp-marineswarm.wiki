@@ -29,7 +29,7 @@ Then checkout the DCCL library and install:
 
 Goby has a number of dependencies, which can be installed via aptitude:
 
-   sudo apt-get install libproj-dev gdal-bin libgmp3-dev libzmq-dev
+    sudo apt-get install libproj-dev gdal-bin libgmp3-dev libzmq-dev
 
 Then build Goby via:  
 
