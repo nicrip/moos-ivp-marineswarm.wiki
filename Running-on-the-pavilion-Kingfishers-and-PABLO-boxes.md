@@ -111,9 +111,17 @@ You may run into some issues when trying to write the image to a new SD card. If
 
     sudo chmod 777 /dev/mmcblk0
 
-You can then 'zero out' the SD card using the following command, clearing out all data:
+You can also 'zero out' the SD card using the following command, clearing out all data:
 
     sudo dd bs=4M if=/dev/zero | pv | dd of=/dev/mmcblk0
+
+You can check the permissions of the mount point using:
+
+    ls -l /dev/mmcblk0
+
+If there is superuser permission to write, but sudo still does not work, you can login to root (sudo su), then try writing the image again:
+
+    dd bs=4M if=PABLO13.img | pv | dd of=/dev/mmcblk0
 
 # The Kingfisher vehicles
 
