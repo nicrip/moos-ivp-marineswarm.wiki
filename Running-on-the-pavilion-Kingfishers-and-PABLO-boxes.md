@@ -107,6 +107,14 @@ You must then change the hostname on this new SD card to allow it to be availabl
 
 Then select 8-Advanced Options then A2 - Hostname from the menus. Click OK to the convention instructions, and change the hostname appropriately. The convention is to use PABLOxx where xx is the box number.
 
+You may run into some issues when trying to write the image to a new SD card. If its a permissions error, you can change the permissions of the mount point using:
+
+    sudo chmod 777 /dev/mmcblk0
+
+You can then 'zero out' the SD card using the following command, clearing out all data:
+
+    sudo dd bs=4M if=/dev/zero | pv | dd of=/dev/mmcblk0
+
 # The Kingfisher vehicles
 
 ### Preparing code for the Kingfisher vehicles
