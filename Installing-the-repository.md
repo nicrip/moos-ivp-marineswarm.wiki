@@ -2,6 +2,22 @@
 
 This repository requires quite a few dependencies that must be install prior to building.
 
+###The MOOS-IvP applications and libraries
+
+Firstly, since this is a MOOS-IvP project, you must have MOOS-IvP and its associated dependencies installed. Follow the instructions at:
+
+<http://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Lab.MachineSetup#sec_course_software>
+
+###The BOOST libraries
+
+You can either get the BOOST libraries via aptitude:
+
+    sudo apt-get install libboost-all-dev
+
+Or you can build from source - follow the instructions at:
+
+<http://www.boost.org/doc/libs/1_59_0/more/getting_started/unix-variants.html>
+
 ###The Goby libraries (with DCCL)
 
 If you are running Unix with access to aptitude repository adding and downloading, you can install these dependencies as follows - first add the Goby and DCCL repositories:  
