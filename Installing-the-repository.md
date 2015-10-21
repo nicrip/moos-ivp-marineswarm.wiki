@@ -1,1 +1,76 @@
-test
+#Dependencies
+
+This repository requires quite a few dependencies that must be install prior to building.
+
+###The Goby libraries (with DCCL)
+
+If you are running Unix with access to aptitude repository adding and downloading, you can install these dependencies as follows - first add the Goby and DCCL repositories:  
+
+    sudo add-apt-repository ppa:dccl-dev/ppa
+    sudo add-apt-repository ppa:goby-dev/ppa
+    sudo apt-get update
+
+Then install the common and base libraries, as well as the optional MOOS applications (especially pAcommsHandler via:
+
+    sudo apt-get install libgoby2-dev libgoby2
+    sudo apt-get install goby2-moos
+
+If you are running on an embedded or ARM processor (like on the PABLO boxes), you will have to install from source. This can be done as follows - first download the Goby source and untar:
+
+    wget "https://launchpad.net/goby/2.1/2.1.1/+download/goby2-2.1.1.tar.gz"  
+    tar -xvzf goby2-2.1.1.tar.gz  
+
+Then checkout the DCCL library and install:
+
+    bzr co lp:dccl/3.0 dccl3  
+    sudo apt-get install cmake libboost-dev libprotobuf-dev libprotoc-dev protobuf-compiler
+    cd dccl3
+    ./build.sh
+
+Goby has a number of dependencies, which can be installed via aptitude:
+
+   sudo apt-get install libproj-dev gdal-bin libgmp3-dev libzmq-dev
+
+Then build Goby via:  
+
+    cd goby
+    sudo ./DEPENDENCIES debian OR sudo ./DEPENDENCIES ubuntu 
+    cd build
+    sudo cmake .. -DMOOS_DIR=/home/student/moos-ivp/MOOS/MOOSCore -Dbuild_common=ON -Dbuild_util=ON -Dbuild_acomms=ON -Dbuild_moos=ON -Dbuild_pb=ON -Denable_zeromq=ON -Dbuild_pAcommsHandler=ON
+    sudo make install
+
+and making sure to point the MOOS_DIR attribute to the correct MOOSCore library on your machine. There may be a failure correcly building with the boost time library on an ARM processor - this can be fixed by editing the boost header at '/usr/include/boost/thread/xtime.hpp', and replacing all instances of TIME_UTC with TIME_UTC_ (there should only be two instances).
+    
+###Armadillo  
+ 
+Dependencies via aptitude:
+
+    sudo apt-get install libarpack++2-dev liblapack-dev libblas-dev libopenblas-base
+
+install OpenBLAS following instructions at: http://www.openblas.net/: ISSUES!!!
+
+    wget "http://github.com/xianyi/OpenBLAS/archive/v0.2.14.tar.gz"
+    tar -xvzf v0.2.14.tar.gz
+    cd OpenBLAS-0.2.14
+    make
+
+Install Armadillo from source:
+
+    wget "http://sourceforge.net/projects/arma/files/armadillo-6.100.0.tar.gz"
+    tar -xvzf armadillo-6.100.0.tar.gz
+    cd armadillo-6.100.0.tar.gz
+    cmake .
+    sudo make install
+
+###NLOpt  
+
+Install NLOpt from source:
+
+    wget "http://ab-initio.mit.edu/nlopt/nlopt-2.4.2.tar.gz"
+    tar -xvzf nlopt-2.4.2.tar.gz
+    cd nlopt-2.4.2.tar.gz
+    ./configure --enable-shared
+    make
+    sudo make install
+
+  
