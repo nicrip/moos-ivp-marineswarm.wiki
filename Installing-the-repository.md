@@ -78,9 +78,9 @@ however, OpenBLAS is not optimized for ARM, and has issues on these processors (
     cmake .
     sudo make install
 
-###NLOpt  
+###The NLOpt non-linear optimization libraries
 
-Install NLOpt from source:
+Some behaviours require the NLOpt non-linear optimization libraries (BHV_AttractionRepulsionOpt). The NLOpt libraries can be installed via:
 
     wget "http://ab-initio.mit.edu/nlopt/nlopt-2.4.2.tar.gz"
     tar -xvzf nlopt-2.4.2.tar.gz
@@ -89,4 +89,10 @@ Install NLOpt from source:
     make
     sudo make install
 
-  
+###The Octave libraries
+
+The iMSEASOceanModelDirect MOOSApp, which is used to read MSEAS (<http://mseas.mit.edu/>) netCDF files which contain highly realistic interpolated ocean environments (meridional/zonal currents, temperature, salinity, etc.), and to simulate ocean currents via the publishing of DRIFT_X and DRIFT_Y parameters to the simulated vehicles, requires the Octave libraries. These libraries can be installed using:
+
+    sudo apt-get install octave octave-common octave-general octave-octcdf liboctave-dev
+
+Note that the CMakeLists.txt file in the src folder has iMSEASOceanModelDirect commented out by default - uncomment this line if you would like to install the MOOSApp for ocean current simulation. 
