@@ -95,4 +95,4 @@ The iMSEASOceanModelDirect MOOSApp, which is used to read MSEAS (<http://mseas.m
 
     sudo apt-get install octave octave-common octave-general octave-octcdf liboctave-dev
 
-Note that the CMakeLists.txt file in the src folder has iMSEASOceanModelDirect commented out by default - uncomment this line if you would like to install the MOOSApp for ocean current simulation. 
+Note that the CMakeLists.txt file in the src folder has iMSEASOceanModelDirect commented out by default - uncomment this line if you would like to install the MOOSApp for ocean current simulation. If you do install this MOOSApp, then by default it searches in a mseas_data directory within the base directory of the repo for a specified netCDF (extension .nc) file called 'MIT_redsea_uvw_geo_201412010000_201412011200.nc'.
