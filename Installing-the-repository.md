@@ -57,20 +57,20 @@ Then build Goby via:
 
 and making sure to point the MOOS_DIR attribute to the correct MOOSCore library on your machine. There may be a failure correcly building with the boost time library on an ARM processor - this can be fixed by editing the boost header at '/usr/include/boost/thread/xtime.hpp', and replacing all instances of TIME_UTC with TIME_UTC_ (there should only be two instances).
     
-###Armadillo  
- 
-Dependencies via aptitude:
+###The Armadillo linear algebra libraries
+
+Some behaviours require the Armadillo linear algebra libraries (BHV_RigidNeighbourRegistration and BHV_AssignmentRegistration). You can install Armadillo from source using the following instructions - first install its dependencies:
 
     sudo apt-get install libarpack++2-dev liblapack-dev libblas-dev libopenblas-base
 
-install OpenBLAS following instructions at: http://www.openblas.net/: ISSUES!!!
+You may also want to install OpenBLAS, which is a highly optimized BLAS (basic linear algebra subroutines) library (although regular BLAS is used by default during the build of this repository). This can be done using:
 
     wget "http://github.com/xianyi/OpenBLAS/archive/v0.2.14.tar.gz"
     tar -xvzf v0.2.14.tar.gz
     cd OpenBLAS-0.2.14
     make
 
-Install Armadillo from source:
+however, OpenBLAS is not optimized for ARM, and has issues on these processors (and thus the PABLO boxes). Finally, we can install Armadillo using:
 
     wget "http://sourceforge.net/projects/arma/files/armadillo-6.100.0.tar.gz"
     tar -xvzf armadillo-6.100.0.tar.gz
