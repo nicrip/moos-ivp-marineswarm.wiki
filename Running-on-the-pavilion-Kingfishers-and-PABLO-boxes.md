@@ -74,3 +74,26 @@ And again, restart the networking service using:
     sudo service networking restart
 
 # The Kingfisher vehicles
+
+### Preparing code for the Kingfisher vehicles
+
+Since we are using PABLO boxes, setting up code for the Kingfisher vehicles should simply be a two line change to your ./launch_vehicle.sh script of your mission - at the top of this script you usually have:
+
+    # M200_IP
+    #  Emulator running on same machine as vehicle:     localhost
+    #  Emulator running on different machine:           IP address of that machine (often 192.168.2.1)
+    #  Actual evan vehicle:                             192.168.5.1
+    #  Actual felix vehile:                             192.168.6.1
+    #M200_IP="localhost"
+    #M200_IP="192.168.254.1"
+    M200_IP="192.168.7.1"
+
+    # SHORE_IP
+    #  Emulation, shoreside running on same machine as vehicle: localhost
+    #  Emulation, shoreside running on a different machine:     IP address of that machine (often 192.168.2.1)
+    #  Actual vehicle:                                          IP address of the shoreside computer
+    #SHORE_IP="localhost"
+    #SHORE_IP="192.168.254.1"
+    SHORE_IP="192.168.1.201"
+ 
+The M200_IP, and SHORE_IP variables can be configured to either allow for all simulation on a single machine (select "localhost" for both), emulation of the vehicle and shoreside on one machine to which the PABLO box is connected (select "192.168.254.1" for both, which is the IP of the connected machine), or actual deployment on the vehicle (select "192.168.X.1" for M200_IP, where X is the number corresponding to the alphabetical value of the first letter of the Kingfisher, and select "192.168.1.X" for the SHORE_IP, where X is selected to be the IP of the shoreside computer given via dhcp connection to the pavilion WiFi.
