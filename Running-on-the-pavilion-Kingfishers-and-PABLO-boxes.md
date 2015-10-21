@@ -118,3 +118,34 @@ to begin vehicle simulation of the 'Evan' vehicle at 10 times warp. You can run 
 
 #### The DriftingTarget mission via emulation
 
+To emulate the mission with the PABLO box connected to your machine, you must first get and build the moos-ivp-kfish repository:
+
+    svn co https://oceanai.mit.edu/svn/moos-ivp-kfish/trunk moos-ivp-kfish
+    cd moos-ivp-kfish
+    ./build.sh --emulator
+
+and add the executables to your shell path. Now, in one terminal, while in the DriftingTarget directory, run:
+
+    ./launch_shoreside.sh
+
+In another terminal, while in the moos-ivp-kfish/missions/m200Emulate directory, run:
+
+    ./launch.sh
+
+Finally, on the connected PABLO box, edit the launch_vehicle.sh script in the DriftingTarget directory so that the SHORE_IP and M200_IP variables point to the IP of your connected machine. Then run:
+
+    ./launch_vehicle.sh -e
+
+As before, you should see the 'Evan' vehicle appear on your shoreside gui.
+
+#### The DriftingTarget mission on the actual Kingfisher vehicle
+
+This time, connect the PABLO box properly to the Kingfisher vehicle (see instructions below). Then on your shoreside computer, run:
+
+    ./launch_shoreside.sh
+
+SSH into the Kingfisher vehicle (see instructions below), edit the ./launch_vehicle.sh script so that the SHORE_IP is set to your computer connected to the pavilion WiFi network, and the M200_IP is set to the IP of the correct Kingfisher vehicle, and run:
+
+    ./launch_vehicle.sh -e
+
+where the option corresponds to either the 'Evan', 'Felix' or 'Gus' Kingfisher. As before, the vehicle should appear on you shoreside gui. 
