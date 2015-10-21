@@ -97,7 +97,7 @@ You can then put this image onto a new SD card. Insert the new SD card, and agai
     sudo fdisk -l
     sudo umount /dev/mmcblk0
 
-Make sure that the lock is off on your SD card reader! Now write the image (note that writing to a new SD card is approximately 10 times slower, for a 16GB image, it may take 70 minutes or so):
+Make sure that the lock is off on your SD card reader! Now write the image (note that writing to a new SD card is approximately 10 times slower - for a 16GB image, it may take 70 minutes or so):
 
     sudo dd bs=4M if=PABLO13.img | pv | dd of=/dev/mmcblk0
 
