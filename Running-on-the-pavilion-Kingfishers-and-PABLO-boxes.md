@@ -97,3 +97,24 @@ Since we are using PABLO boxes, setting up code for the Kingfisher vehicles shou
     SHORE_IP="192.168.1.201"
  
 The M200_IP, and SHORE_IP variables can be configured to either allow for all simulation on a single machine (select "localhost" for both), emulation of the vehicle and shoreside on one machine to which the PABLO box is connected (select "192.168.254.1" for both, which is the IP of the connected machine), or actual deployment on the vehicle (select "192.168.X.1" for M200_IP, where X is the number corresponding to the alphabetical value of the first letter of the Kingfisher, and select "192.168.1.X" for the SHORE_IP, where X is selected to be the IP of the shoreside computer given via dhcp connection to the pavilion WiFi.
+
+### Sample Kingfisher missions
+
+In this repository there are a few sample Kingfisher missions under the directory 'missions/pavilion_tests'. The simplest mission is the DriftingTarget mission, upon which all other missions are based. We explain a bit about this mission here.
+
+#### The DriftingTarget mission in simulation
+
+The DriftingTarget mission is set up by default for simulation of all vehicles on a single machine. The mission can be simulated as follows:
+
+In one terminal, run:
+
+    ./launch_shoreside.sh 10
+
+to begin shoreside simulation at 10 times warp. In another terminal run:
+
+    ./launch_vehicle.sh -e 10
+
+to begin vehicle simulation of the 'Evan' vehicle at 10 times warp. You can run with flags ranging from -e to -x, in as many terminals as you'd like, for a total of 20 vehicles. You should now see the 'Evan' vehicle on the shoreside gui. You can now deploy the vehicle by pressing the DEPLOY button (or by selecting the DEPLOY group in the ACTION drop-down menu - you can also station-keep, return etc.) and the vehicle will move to a target position and stay there while drifting. This target position can be changed by selecting the corresponding vehicle from the MOUSE_CONTEXT drop-down menu and clicking at a desired position.
+
+#### The DriftingTarget mission via emulation
+
