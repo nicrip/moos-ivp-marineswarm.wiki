@@ -75,13 +75,22 @@ And again, restart the networking service using:
 
 ### Copying a PABLO SD card
 
-If you have a PABLO SD card that has everything set up as you would like, you can copy an image of it to your computer via:
+If you have a PABLO SD card that has everything set up as you would like, you can copy an image of it to your computer using the following - you should install pipeviewer, pv, and check where the disk is mounted:
 
-    sudo dd bs=4M if=/dev/mmcblk0 of=PABLO13.img
+    sudo apt-get install pv
+    sudo fdisk -l
+
+in our case the disk is mounted at /dev/mmcblk0, and it contains a number of partitions. First un-mount all partitions:
+
+    sudo umount /dev/mmcblk0p*
+
+Then copy the SD image to your computer via:
+    
+    sudo dd bs=4M if=/dev/mmcblk0 | pv | dd of=PABLO13.img
 
 where /dev/mmcblk0 is the mounting point of the SD card, and PABLO13.img is the name of the image file you create. You can then put this image onto a new SD card via:
 
-    sudo dd bs=4M if=PABLO13.img of=/dev/mmcblk0
+    sudo dd bs=4M if=PABLO13.img | pv | dd of=/dev/mmcblk0
 
 Make sure that the lock is off on your SD card reader! You must then change the hostname on this new SD card to allow it to be available over the pavilion WiFi network. Insert the SD card into a PABLO box Raspberry Pi, then run:
 
