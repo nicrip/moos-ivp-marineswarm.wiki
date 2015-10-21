@@ -149,3 +149,27 @@ SSH into the Kingfisher vehicle (see instructions below), edit the ./launch_vehi
     ./launch_vehicle.sh -e
 
 where the option corresponds to either the 'Evan', 'Felix' or 'Gus' Kingfisher. As before, the vehicle should appear on you shoreside gui. 
+
+### Deploying the Kingfisher vehicles
+
+#### Preparing
+
+- Make sure the PABLO box network is correctly set up for connection to the Kingfisher (see instructions above).
+- Make sure that all connections are watertight, both on the PABLO box and on the Kingfisher vehicle.
+- Open the payload section of the Kingfisher, and connect the Ethernet plug of the PABLO box into the corresponding pin of the vehicle, and screw down tight.
+- Get a 12V battery from the lab instructor, and plug it into the 12V to 5V converter.
+- Get a Kingfisher battery from the lab instructor and place it into the battery bay, locking down its clips.
+- Switch on the Kingfisher vehicle, and let it boot for approximately 30 seconds.
+- Plug in the 5V converter into the PABLO box power jack.
+- Close the payload bay.
+- The Kingfisher is now ready for deplyoment!
+
+#### Deploying
+
+- Run your mission dockside to make sure everything is operating correctly.
+- Push the vehicle into the water aft-first, then rotate it so that it is pointing away from the dock.
+- Get the correct remote control from the lab instructor - flip the bottom right toggle switch, then the top left switch to enable remote control, flip toggles to disable.
+- Deploy the vehicle from your shoreside computer!
+
+# The Hover Kayak vehicles
+
