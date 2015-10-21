@@ -86,7 +86,7 @@ in our case the disk is mounted at /dev/mmcblk0, and it contains a number of par
 
     sudo umount /dev/mmcblk0p*
 
-Then copy the SD image to your computer via:
+Make sure that the lock is off on your SD card reader! Then copy the SD image to your computer via:
     
     sudo dd bs=4M if=/dev/mmcblk0 | pv | dd of=PABLO13.img
 
