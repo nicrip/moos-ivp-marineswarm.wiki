@@ -90,11 +90,18 @@ Then copy the SD image to your computer via:
     
     sudo dd bs=4M if=/dev/mmcblk0 | pv | dd of=PABLO13.img
 
-where /dev/mmcblk0 is the mounting point of the SD card, and PABLO13.img is the name of the image file you create. You can then put this image onto a new SD card via (note that writing to a new SD card is approximately 10 times slower):
+where /dev/mmcblk0 is the mounting point of the SD card, and PABLO13.img is the name of the image file you create. 
+
+You can then put this image onto a new SD card. Insert the new SD card, and again verify its name and unmount it using:
+
+    sudo fdisk -l
+    sudo umount /dev/mmcblk0
+
+Make sure that the lock is off on your SD card reader! Now write the image (note that writing to a new SD card is approximately 10 times slower):
 
     sudo dd bs=4M if=PABLO13.img | pv | dd of=/dev/mmcblk0
 
-Make sure that the lock is off on your SD card reader! You must then change the hostname on this new SD card to allow it to be available over the pavilion WiFi network. Insert the SD card into a PABLO box Raspberry Pi, then run:
+You must then change the hostname on this new SD card to allow it to be available over the pavilion WiFi network. Insert the SD card into a PABLO box Raspberry Pi, then run:
 
     sudo raspi-config
 
