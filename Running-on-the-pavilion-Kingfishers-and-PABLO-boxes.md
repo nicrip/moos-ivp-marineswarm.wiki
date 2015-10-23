@@ -82,11 +82,7 @@ Use the following - you should install pipeviewer, pv, and check where the disk 
     sudo apt-get install pv
     sudo fdisk -l
 
-in our case the disk is mounted at /dev/mmcblk0, and it contains a number of partitions. First un-mount all partitions:
-
-    sudo umount /dev/mmcblk0p*
-
-Make sure that the lock is off on your SD card reader! Then copy the SD image to your computer via:
+in our case the disk is mounted at /dev/mmcblk0, and it contains a number of partitions. Make sure that the lock is off on your SD card reader! Then copy the SD image to your computer via:
     
     sudo dd bs=4M if=/dev/mmcblk0 | pv | dd of=PABLO13.img
 
